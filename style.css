@@ -1,0 +1,69 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:20px;line-height:1.5;background:#fff8e7;color:#1a1a1a}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#000;color:#fff;padding:8px;z-index:9}
+.app{max-width:900px;margin:0 auto;padding:12px}
+.top{text-align:center}
+h1{font-size:2rem;margin:.2em 0}
+h2{font-size:1.5rem;margin:0 0 .5em}
+.sub{margin:0 0 .5em;font-size:1rem;color:#444}
+.card{background:#fff;border:3px solid #333;border-radius:16px;padding:14px;margin:14px 0}
+button,input,select{font:inherit}
+:focus-visible{outline:5px solid #0050d0;outline-offset:2px}
+.btn{min-height:60px;padding:10px 18px;border:3px solid #222;border-radius:14px;background:#fff;color:#111;cursor:pointer;font-weight:700}
+.btn:hover{background:#eee}
+.btn.big{font-size:1.3rem;min-height:72px}
+.btn.primary{background:#0b4fb3;color:#fff;border-color:#08336f}
+.btn.primary:hover{background:#093f8e}
+.btn.danger{background:#fff;color:#a00000;border-color:#a00000}
+.btn.sel{background:#0b4fb3;color:#fff;border-color:#08336f;box-shadow:inset 0 0 0 4px #fff}
+.btn.small{min-height:48px;font-size:1rem;padding:6px 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border:3px solid #222;border-radius:12px;text-align:center;padding:8px}
+.stat b{display:block;font-size:2.6rem;line-height:1.1}
+.stat.meat{background:#ffe0d0}.stat.veg{background:#d8f5d0}.stat.sugar{background:#fff2a8}.stat.soft{background:#dcebff}.stat.all{background:#eee}
+.readout{font-size:1.1rem;background:#f3f3f3;padding:8px;border-radius:8px;margin:10px 0 0}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps span{flex:1;text-align:center;padding:4px;border-radius:8px;background:#ddd;font-size:.9rem;font-weight:700}
+.steps span.on{background:#0b4fb3;color:#fff}
+.q{font-size:1.9rem;font-weight:800;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.grid .btn{min-height:120px;font-size:1.8rem}
+.grid .btn .ic{display:block;font-size:3.2rem;line-height:1.1}
+.grid.tbl .btn{min-height:100px}
+.grid .btn.full{background:#c00000;color:#fff;border-color:#600}
+.grid .btn.near{background:#ffb000;border-color:#7a5200}
+.field{width:100%;font-size:2rem;padding:12px;border:3px solid #222;border-radius:12px;margin-bottom:10px}
+.nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.nav .btn{flex:1;min-width:140px}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tb{border:3px solid #222;border-radius:12px;padding:8px;text-align:center;background:#e9f7e4}
+.tb b{font-size:2rem}
+.tb.near{background:#ffd966}
+.tb.full{background:#c00000;color:#fff;border-color:#600}
+.tb.over{background:#7a0000;color:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:#e00000}}
+@media (prefers-reduced-motion:reduce){.tb.over{animation:none}}
+.settings{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.settings input{width:90px;font-size:1.3rem;padding:6px;border:2px solid #222;border-radius:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:2px solid #ccc;padding:8px 0}
+.row .info{flex:1;min-width:200px;font-size:1.2rem}
+.tag{display:inline-block;border:2px solid #222;border-radius:8px;padding:0 8px;margin:2px;font-size:1rem;font-weight:700;background:#fff2a8}
+.tag.m{background:#ffe0d0}.tag.v{background:#d8f5d0}
+.actions{display:flex;flex-direction:column;gap:12px}
+.help li{margin:6px 0}
+.foot{text-align:center;font-size:.9rem;color:#555;margin:20px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:14px 24px;border-radius:12px;font-size:1.3rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:10;max-width:90%}
+.toast.show{opacity:1}
+.print-sheet{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff}
+  .app,.toast,.skip{display:none!important}
+  .print-sheet{display:block;color:#000;font-size:18pt}
+  .print-sheet h1{font-size:28pt;text-align:center;margin:0}
+  .print-sheet h2{font-size:22pt;margin:14pt 0 4pt;border-bottom:3px solid #000}
+  .print-sheet table{width:100%;border-collapse:collapse;font-size:18pt}
+  .print-sheet td,.print-sheet th{border:2px solid #000;padding:3pt 6pt;text-align:left}
+  .print-sheet .tot{font-size:20pt;font-weight:700;border:3px solid #000;padding:6pt;margin:8pt 0}
+  .print-sheet .tg{page-break-inside:avoid}
+}

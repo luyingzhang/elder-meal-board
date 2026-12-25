@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>長輩大字版共餐登記板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#wizard">跳到登記區</a>
+<div class="app" id="app">
+  <header class="top">
+    <h1>🍚 共餐登記板</h1>
+    <p class="sub">資料只存在這台裝置，不需網路、不記錄真實姓名</p>
+  </header>
+
+  <section aria-labelledby="statH" class="card">
+    <h2 id="statH">📊 即時統計（可直接念給廚房）</h2>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <p class="readout" id="readout"></p>
+  </section>
+
+  <section aria-labelledby="wizH" class="card" id="wizard">
+    <h2 id="wizH">✍️ 登記</h2>
+    <div class="steps" id="stepBar" aria-hidden="true"></div>
+    <div id="wizBody"></div>
+  </section>
+
+  <section aria-labelledby="tblH" class="card">
+    <h2 id="tblH">🪑 各桌人數</h2>
+    <div class="tables" id="tables"></div>
+    <div class="settings">
+      <label>桌數
+        <input type="number" id="setTables" min="1" max="30" inputmode="numeric">
+      </label>
+      <label>每桌上限
+        <input type="number" id="setCap" min="1" max="30" inputmode="numeric">
+      </label>
+    </div>
+  </section>
+
+  <section aria-labelledby="listH" class="card">
+    <h2 id="listH">📋 已登記名單（<span id="count">0</span> 位）</h2>
+    <div id="list"></div>
+  </section>
+
+  <section class="card actions" aria-label="列印與備份">
+    <button class="btn big primary" id="btnPrint">🖨️ 列印大字總表（A4）</button>
+    <button class="btn big" id="btnExport">💾 匯出文字檔備份</button>
+    <button class="btn big danger" id="btnClear">🗑️ 清除全部資料</button>
+  </section>
+
+  <section class="card help" aria-labelledby="helpH">
+    <h2 id="helpH">❓ 使用說明</h2>
+    <ol>
+      <li>在「登記」區，一次回答一個問題：號碼牌或暱稱 → 葷或素 → 特殊飲食 → 桌號。</li>
+      <li>選好桌號後會自動存檔，上方統計與各桌人數立刻更新。</li>
+      <li>桌子滿了會變<strong>紅色</strong>並寫「已滿」，請志工請長輩換桌。</li>
+      <li>在名單按「修改」或「刪除」處理臨時改變。</li>
+      <li>活動後按「列印大字總表」交給廚房，或「匯出文字檔」備份。</li>
+      <li>資料存在瀏覽器本機（localStorage），離線可用；請勿用無痕模式，也不要清除瀏覽器資料。</li>
+    </ol>
+  </section>
+  <footer class="foot">MIT License · Open Ninja AI Developer</footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printSheet" class="print-sheet"></div>
+<script src="app.js"></script>
+</body>
+</html>
